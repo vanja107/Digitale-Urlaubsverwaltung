@@ -1,6 +1,6 @@
 # Wofür der Betrieb den Personalstamm schon vorher braucht (E2-1)
 
-Die Mosaik IT Service GmbH (fiktiv, etwa 80 Beschäftigte) führt vor Einführung der digitalen Urlaubsverwaltung bereits einen Personalstamm. Er enthält Mitarbeiter, Abteilungen, die Zuordnung der Mitarbeiter zu Abteilungen und die Zuständigkeiten. Der Betrieb braucht diese Daten aus folgenden Gründen:
+Die Mosaik IT Service GmbH (etwa 80 Beschäftigte) führt vor Einführung der digitalen Urlaubsverwaltung bereits einen Personalstamm. Er enthält Mitarbeiter, Abteilungen, die Zuordnung der Mitarbeiter zu Abteilungen und die Zuständigkeiten. Der Betrieb braucht diese Daten aus folgenden Gründen:
 
 1. **Personalverwaltung und Lohnabrechnung:** Die Verwaltung führt Beschäftigte, Rollen und Abteilungszugehörigkeit im vorhandenen Personalverfahren. Ohne gepflegten Stamm sind Abrechnung, Zeiterfassung und die Erfassung von Urlaub nicht möglich.
 2. **Organisation und Vertretung:** Mehrere Beschäftigte arbeiten in zwei oder drei Abteilungen, zum Beispiel eine Entwicklerin, die zusätzlich den technischen Support unterstützt. Der Betrieb muss wissen, wer in welchem Bereich eingesetzt ist, damit bei Abwesenheit eine Vertretung geplant werden kann.
