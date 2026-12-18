@@ -2,9 +2,75 @@
 
 Erweiterung des Personalstamms aus `erm.md` um Anträge, Freigaben, Entscheidungen und die Übergabe an die Verwaltung. Die Tabellen des Personalstamms bleiben unverändert.
 
-![ERM mit Erweiterung](erm-erweiterung.png)
+Oben steht der bestehende Personalstamm (ABTEILUNG bis MITARBEITER), darunter die neuen Tabellen für den Urlaubsprozess.
 
-Grau sind die bestehenden Tabellen des Personalstamms, grün die neuen.
+```mermaid
+erDiagram
+  ABTEILUNG ||--o{ ZUORDNUNG : "umfasst"
+  ABTEILUNG ||--|{ ZUSTAENDIGKEIT : "hat"
+  ROLLE ||--o{ MITARBEITER : "hat"
+  ZUORDNUNG }o--|| MITARBEITER : "ist zugeordnet"
+  ZUSTAENDIGKEIT }o--|| MITARBEITER : "entscheidet als"
+  MITARBEITER ||--o{ FREIGABE : "ist zuständig für"
+  MITARBEITER ||--o{ ENTSCHEIDUNG : "trifft"
+  MITARBEITER |o--o{ UEBERGABE : "bestätigt"
+  ABTEILUNG ||--o{ FREIGABE : "betrifft"
+  FREIGABE }|--|| ANTRAG : "benötigt"
+  ENTSCHEIDUNG |o--|| ANTRAG : "erhält"
+  UEBERGABE |o--|| ANTRAG : "wird übergeben"
+  MITARBEITER ||--o{ ANTRAG : "stellt"
+  ANTRAG ||--o| BENACHRICHTIGUNG : "löst aus"
+  ANTRAG }o--|| STATUS : "hat"
+  ROLLE {
+    int rolle_id PK
+    string bezeichnung
+  }
+  MITARBEITER {
+    int mitarbeiter_id PK
+    string vorname
+    string nachname
+  }
+  ABTEILUNG {
+    int abteilung_id PK
+    string name
+  }
+  ZUORDNUNG {
+    date gueltig_ab
+    date gueltig_bis
+  }
+  ZUSTAENDIGKEIT {
+    string art
+  }
+  STATUS {
+    int status_id PK
+    string bezeichnung
+  }
+  ANTRAG {
+    int antrag_id PK
+    date beginn
+    date ende
+    datetime eingereicht_am
+  }
+  FREIGABE {
+    int freigabe_id PK
+    string ergebnis
+    string begruendung
+    datetime entschieden_am
+  }
+  ENTSCHEIDUNG {
+    string ergebnis
+    string begruendung
+    datetime entschieden_am
+  }
+  BENACHRICHTIGUNG {
+    datetime erstellt_am
+    datetime gelesen_am
+  }
+  UEBERGABE {
+    datetime uebergeben_am
+    datetime uebernommen_am
+  }
+```
 
 ## Neue Entitäten
 
